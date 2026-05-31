@@ -10,13 +10,25 @@
     "Other"
   ],
   "main": "./extension.js",
-  "contributes": {
+"contributes": {
     "commands": [
       {
         "command": "ai-qa-code-reviewer.helloWorld",
         "title": "Mistral AI: Review My Code"
+      },
+      {
+        "command": "ai-qa-code-reviewer.refactorSelection",
+        "title": "Mistral AI: Refactor selected code"
       }
-    ]
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ai-qa-code-reviewer.refactorSelection",
+          "group": "modification"
+        }
+      ]
+    }
   },
   "scripts": {
     "lint": "eslint .",
